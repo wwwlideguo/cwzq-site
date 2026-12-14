@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仓稳账清进销存收银软件 · 门店开单收银、库存管理与往来对账</title>
+  <meta name="description" content="仓稳账清是面向小批发、门店和商贸个体户的 Windows 进销存收银软件，支持收银台开单结算、收款记账与挂账核销、商品客户供应商管理、库存出入库、采购退货、报表往来对账、局域网多端同步与安卓移动开单。">
+  <meta name="keywords" content="进销存软件,收银软件,收银台,开单软件,库存管理,批发记账,门店收银,往来对账,收款记账,挂账,安卓开单,仓稳账清,仓库管理,库存对账">
+  <meta name="author" content="仓稳账清">
+  <style>
+    :root{
+      --brand:#1f7a5a; --brand-dark:#155c43; --brand-soft:#e8f3ef;
+      --ink:#1c2733; --ink-2:#4a5a68; --muted:#7a8894;
+      --line:#e4eaee; --bg:#ffffff; --bg-soft:#f6f8f9;
+      --radius:14px; --shadow:0 8px 24px rgba(28,39,51,.08);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+      color:var(--ink); background:var(--bg); line-height:1.7; -webkit-font-smoothing:antialiased;
+    }
+    .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+    a{color:inherit;text-decoration:none}
+
+    /* ===== 顶部导航（sticky，不用 fixed） ===== */
+    header.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #edf1f3}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+    .logo .mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px}
+    .logo small{color:var(--muted);font-weight:400;font-size:12px}
+    .nav-links{display:flex;gap:26px;font-size:15px;color:var(--ink-2)}
+    .nav-links a:hover{color:var(--brand)}
+    .nav-cta{background:var(--brand);color:#fff;padding:9px 18px;border-radius:10px;font-size:14px}
+    .nav-cta:hover{background:var(--brand-dark)}
+    @media(max-width:760px){.nav-links{display:none}}
+
+    /* ===== Hero ===== */
+    .hero{padding:72px 0 56px;background:linear-gradient(160deg,var(--brand-soft) 0%,#fff 70%)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+    @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+    .eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+    h1{font-size:34px;line-height:1.35;letter-spacing:.5px;margin-bottom:16px}
+    h1 .hl{color:var(--brand)}
+    .hero p.lead{font-size:17px;color:var(--ink-2);margin-bottom:26px;max-width:520px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-size:15px;font-weight:600}
+    .btn-primary{background:var(--brand);color:#fff}
+    .btn-primary:hover{background:var(--brand-dark)}
+    .btn-ghost{border:1px solid #d7e0e3;color:var(--ink-2)}
+    .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+    .hero-tags{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+    .hero-tags span{display:inline-flex;align-items:center;gap:6px}
+    .hero-card{background:#fff;border:1px solid #edf1f3;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+    .hero-card h3{font-size:15px;color:var(--ink-2);margin-bottom:16px}
+    .mini-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #eef2f3;font-size:14px}
+    .mini-row:last-child{border-bottom:none}
+    .mini-row .k{color:var(--muted)}
+    .mini-row .v{font-weight:600}
+
+    /* ===== 通用区块 ===== */
+    section{padding:64px 0}
+    .sec-head{max-width:640px;margin-bottom:38px}
+    .sec-head h2{font-size:26px;margin-bottom:12px}
+    .sec-head p{color:var(--ink-2)}
+    .soft{background:var(--bg-soft)}
+
+    /* 功能网格 */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid #edf1f3;border-radius:var(--radius);padding:24px;transition:box-shadow .2s,transform .2s}
+    .card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+    .card .ico{width:42px;height:42px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:21px;margin-bottom:14px}
+    .card h3{font-size:16px;margin-bottom:8px}
+    .card p{font-size:14px;color:var(--ink-2)}
+
+    /* 场景 */
+    .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:860px){.scenes{grid-template-columns:1fr}}
+    .scene{border-left:3px solid var(--brand);padding:6px 0 6px 18px}
+    .scene h3{font-size:16px;margin-bottom:6px}
+    .scene p{font-size:14px;color:var(--ink-2)}
+
+    /* 版本表 */
+    .table-wrap{overflow-x:auto;border:1px solid #edf1f3;border-radius:var(--radius);background:#fff}
+    table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+    th,td{padding:13px 16px;text-align:center;border-bottom:1px solid #eef2f3}
+    th:first-child,td:first-child{text-align:left}
+    thead th{background:var(--brand-soft);color:var(--brand-dark)}
+    tbody tr:last-child td{border-bottom:none}
+    .yes{color:var(--brand);font-weight:600}
+    .no{color:var(--muted)}
+    .partial{color:#b8860b}
+
+    /* 数据与部署 */
+    .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:860px){.notes{grid-template-columns:1fr}}
+    .note{background:#fff;border:1px solid #edf1f3;border-radius:var(--radius);padding:22px}
+    .note h3{font-size:15px;margin-bottom:8px}
+    .note p{font-size:14px;color:var(--ink-2)}
+
+    /* 联系 / 下载 */
+    .cta-band{background:var(--brand);color:#fff;border-radius:20px;padding:44px 30px;text-align:center}
+    .cta-band h2{font-size:26px;margin-bottom:12px}
+    .cta-band p{opacity:.9;margin-bottom:24px}
+    .cta-band .btn-light{background:#fff;color:var(--brand)}
+    .contact-line{margin-top:18px;font-size:14px;opacity:.9}
+    .placeholder{display:inline-block;border-bottom:1px dashed rgba(255,255,255,.7);padding:0 4px}
+
+    footer{padding:30px 0;border-top:1px solid #edf1f3;color:var(--muted);font-size:13px}
+    .foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+
+  <!-- ===== 导航 ===== -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top">
+        <span class="mark">稳</span>
+        <span>仓稳账清 <small>进销存管理</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心功能</a>
+        <a href="#scenes">适用场景</a>
+        <a href="#editions">版本对比</a>
+        <a href="#data">数据与部署</a>
+      </nav>
+      <a class="nav-cta" href="#contact">获取软件</a>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Windows 桌面进销存收银 · 小批发 / 门店适用</span>
+        <h1>开单收银、管库存、对往来账，<br>一套 <span class="hl">仓稳账清</span> 就够了</h1>
+        <p class="lead">面向小批发、门店和商贸个体户的进销存收银软件：收银台开单结算、收款记账与挂账核销，商品客户供应商档案、库存出入库、采购退货、报表对账一站管理，支持局域网多端同步与安卓移动开单。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">下载试用</a>
+          <a class="btn btn-ghost" href="#features">查看功能</a>
+        </div>
+        <div class="hero-tags">
+          <span>🖥 Windows 桌面端</span>
+          <span>📱 安卓移动端</span>
+          <span>🔗 局域网组网</span>
+          <span>🔒 数据存本地</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>一套软件覆盖日常经营</h3>
+        <div class="mini-row"><span class="k">收银开单 / 结算</span><span class="v">✓</span></div>
+        <div class="mini-row"><span class="k">收款 / 挂账核销</span><span class="v">✓</span></div>
+        <div class="mini-row"><span class="k">库存出入库</span><span class="v">✓</span></div>
+        <div class="mini-row"><span class="k">采购入库 / 退货</span><span class="v">✓</span></div>
+        <div class="mini-row"><span class="k">客户 / 供应商档案</span><span class="v">✓</span></div>
+        <div class="mini-row"><span class="k">多端账号权限</span><span class="v">按版本</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 核心功能 ===== -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>核心功能</h2>
+        <p>围绕日常开单和记账流程设计，操作直接，不用先学复杂的财务概念。</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ico">🧾</div><h3>收银开单与结算</h3><p>收银台快速开单、结算打印小票，现金、转账、挂账等收款方式按单记账，日常出货收银一次完成。</p></div>
+        <div class="card"><div class="ico">📇</div><h3>商品 / 客户 / 供应商</h3><p>商品、客户、供应商档案统一管理，价格与往来记录有据可查。</p></div>
+        <div class="card"><div class="ico">📦</div><h3>库存与出入库</h3><p>库存数量、出入库流水清晰可追，进货出货及时更新。</p></div>
+        <div class="card"><div class="ico">🛒</div><h3>采购入库与退货</h3><p>采购入库、退货流程完整，进货成本与库存联动。</p></div>
+        <div class="card"><div class="ico">📒</div><h3>欠款挂账与收款核销</h3><p>客户赊欠挂账、欠条应收登记，收款后核销冲减，谁欠多少、什么时候结一目了然。</p></div>
+        <div class="card"><div class="ico">📊</div><h3>报表与往来对账</h3><p>销售、库存、往来账款汇总成报表，客户欠款、供应商应付一目了然。</p></div>
+        <div class="card"><div class="ico">👥</div><h3>账号与权限控制</h3><p>按版本支持单用户或多用户，高级版可分级授权，分工更清楚。</p></div>
+        <div class="card"><div class="ico">🖧</div><h3>局域网主从同步</h3><p>标准版、高级版支持局域网内多台电脑联机，数据在主机统一管理。</p></div>
+        <div class="card"><div class="ico">📱</div><h3>安卓移动开单</h3><p>手机端可开单、查商品库存、查看单据，配合 PC 主机在同一局域网使用。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 适用场景 ===== -->
+  <section id="scenes" class="soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>适合谁用</h2>
+        <p>不需要专门的财务人员，把日常出货、记账、盘库管起来就行。</p>
+      </div>
+      <div class="scenes">
+        <div class="scene"><h3>批发商行</h3><p>多客户、多商品，开单和欠款对账频繁，需要快速查价、查库存、对往来。</p></div>
+        <div class="scene"><h3>零售门店</h3><p>日常出货、进货补货、库存盘点，单据打印留底，账目清楚。</p></div>
+        <div class="scene"><h3>商贸个体户</h3><p>人手少、工具要简单，一台主机加手机就能把开单和库存管起来。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 版本对比 ===== -->
+  <section id="editions">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>版本对比</h2>
+        <p>按使用人数和多端需求选择，各端分别授权、分别计费。具体功能以实际发布清单为准。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>功能 / 服务</th><th>基础版</th><th>标准版</th><th>高级版</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>收银开单与结算打印</td><td class="yes">具备</td><td class="yes">具备</td><td class="yes">具备</td></tr>
+            <tr><td>商品、客户与供应商管理</td><td class="yes">具备</td><td class="yes">具备</td><td class="yes">具备</td></tr>
+            <tr><td>库存与出入库管理</td><td class="yes">具备</td><td class="yes">具备</td><td class="yes">具备</td></tr>
+            <tr><td>收款记账 / 挂账核销</td><td class="yes">具备</td><td class="yes">具备</td><td class="yes">具备</td></tr>
+            <tr><td>采购入库与退货</td><td class="partial">基础</td><td class="yes">完整</td><td class="yes">完整</td></tr>
+            <tr><td>报表与往来对账</td><td class="partial">基础</td><td class="yes">完整</td><td class="yes">完整</td></tr>
+            <tr><td>用户账号与权限</td><td class="partial">单用户</td><td class="yes">多用户</td><td class="yes">多用户·分级授权</td></tr>
+            <tr><td>局域网主机 / 从机同步</td><td class="no">不支持</td><td class="yes">3 台以内</td><td class="yes">8 台以内</td></tr>
+            <tr><td>移动端接入</td><td class="no">不支持</td><td class="yes">1 台</td><td class="yes">3 台</td></tr>
+            <tr><td>远程协助</td><td class="partial">按次申请</td><td class="yes">支持</td><td class="yes">随附远程协助端</td></tr>
+            <tr><td>技术支持响应</td><td class="partial">1 个工作日</td><td class="partial">1 个工作日</td><td class="yes">4 小时内</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 数据与部署 ===== -->
+  <section id="data" class="soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>数据与部署说明</h2>
+        <p>把数据放在你自己的设备上，经营信息掌握在自己手里。</p>
+      </div>
+      <div class="notes">
+        <div class="note"><h3>本地存储</h3><p>商品、客户、单据、库存、往来账等业务数据存储在你授权的 PC 主机或设备内，软件方不代为保管。</p></div>
+        <div class="note"><h3>定期备份</h3><p>请按软件提示定期做好数据备份；硬件故障、误操作、断电等情况下，备份是恢复数据的主要保障。</p></div>
+        <div class="note"><h3>局域网为主</h3><p>多端数据互通以局域网连接为前提，移动端需与 PC 主机处于同一局域网并完成连接后使用。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系 / 下载 ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>获取仓稳账清</h2>
+        <p>下载安装包，或联系我们咨询版本选型与报价。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-light" href="https://gitee.com/wwwlideguo/zhence-release/releases" target="_blank" rel="noopener">Gitee 国内下载</a>
+          <a class="btn btn-ghost" style="border-color:rgba(255,255,255,.6);color:#fff" href="https://github.com/wwwlideguo/cwzq-release/releases" target="_blank" rel="noopener">GitHub 海外下载</a>
+        </div>
+        <div class="contact-line">
+          安装包约 400MB，进入对应发布页按说明下载分卷并合并安装。
+        </div>
+        <div class="contact-line">
+          微信 / 电话：19808824995　·　邮箱：<a href="mailto:wwwlideguo@vip.qq.com" style="text-decoration:underline">wwwlideguo@vip.qq.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© 2026 仓稳账清 · 进销存开单软件</span>
+      <span>备案号：<span class="placeholder" style="color:var(--muted)">域名备案通过后填写</span></span>
+    </div>
+  </footer>
+
+</body>
+</html>
